@@ -1,16 +1,7 @@
  Markdown
  # RESTful API Activity - [John Lorimer Imperio]
- ## Best Practices Implementation
- **1. Environment Variables:**
- - Why did we put `BASE_URI` in `.env` instead of hardcoding it?
- - Answer: ...
- **2. Resource Modeling:**
- - Why did we use plural nouns (e.g., `/dishes`) for our routes?
- - Answer: ...
-  **3. Status Codes:**
-  - When do we use `201 Created` vs `200 OK`?
-  - Why is it important to return `404` instead of just an empty array or a generic error?
- - Answer: ...
+o "Why did I choose to Embed the [Review/Tag/Log]?"
+I chose to embed reviews inside the Dish model because reviews are tightly coupled with the dish itself. A review has no meaning outside the context of the dish it belongs to, so embedding makes retrieval simple and efficient.
 
- **4. Testing:**
- - (Paste a screenshot of a successful GET request here)
+o "Why did I choose to Reference the [Chef/User/Guest]?"
+I chose to reference chefs because a single chef can prepare multiple dishes. Referencing prevents duplication of chef information across many dish documents, keeps data consistent when chef details change, and makes the schema more scalable. 
